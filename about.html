@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About ATLAS CORP — The Company Behind ATLAS Trade Brain</title>
+    <meta name="description" content="Learn about ATLAS CORP, the team behind ATLAS Trade Brain. Our mission is to make institutional-grade AI trading analysis accessible to every trader.">
+    <meta name="keywords" content="ATLAS CORP, about, AI trading company, fintech startup, trading AI team, institutional trading technology">
+    <meta name="author" content="ATLAS CORP">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atlas-trade-brain.netlify.app/about.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="About ATLAS CORP — The Company Behind ATLAS Trade Brain">
+    <meta property="og:description" content="Built by engineers who trade. Meet the team democratizing institutional-grade AI for every trader.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://atlas-trade-brain.netlify.app/about.html">
+    <meta property="og:site_name" content="ATLAS Trade Brain">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ATLAS CORP",
+        "url": "https://atlas-trade-brain.netlify.app",
+        "description": "AI-first company building autonomous agents for financial markets.",
+        "foundingDate": "2024",
+        "contactPoint": [
+            { "@type": "ContactPoint", "email": "careers@atlascorp.ai", "contactType": "recruitment" },
+            { "@type": "ContactPoint", "email": "press@atlascorp.ai", "contactType": "media" }
+        ],
+        "sameAs": [
+            "https://twitter.com/ATLASCorpAI",
+            "https://linkedin.com/company/atlascorp-ai",
+            "https://github.com/atlas-corp-ai"
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: { 50:'#eef9ff',100:'#d8f1ff',200:'#b9e7ff',300:'#89d9ff',400:'#52c1ff',500:'#2aa1ff',600:'#1482f5',700:'#0d6ae1',800:'#1156b6',900:'#144a8f' },
+                        neon: { green:'#00ff87', blue:'#60a5fa', purple:'#a78bfa', pink:'#f472b6', cyan:'#22d3ee' },
+                        dark: { 950:'#030712', 900:'#0a0f1a', 800:'#111827', 700:'#1e293b', 600:'#334155' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        glow: { '0%': { boxShadow: '0 0 20px rgba(42, 161, 255, 0.3)' }, '100%': { boxShadow: '0 0 40px rgba(42, 161, 255, 0.6)' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #030712; color: #e2e8f0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); }
+        .glass-strong { background: rgba(255,255,255,0.06); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.1); }
+        .glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card:hover { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%); border-color: rgba(42, 161, 255, 0.3); transform: translateY(-4px); box-shadow: 0 20px 60px -15px rgba(42, 161, 255, 0.15); }
+        .mesh-gradient { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .mesh-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; }
+        .orb-1 { width: 600px; height: 600px; background: #2aa1ff; top: -200px; right: -100px; animation: float 8s ease-in-out infinite; }
+        .orb-2 { width: 500px; height: 500px; background: #a78bfa; bottom: -100px; left: -200px; animation: float 10s ease-in-out infinite reverse; }
+        .orb-3 { width: 400px; height: 400px; background: #00ff87; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: float 12s ease-in-out infinite; opacity: 0.08; }
+        .grid-overlay { background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+        .text-gradient { background: linear-gradient(135deg, #2aa1ff, #a78bfa, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glow-blue { box-shadow: 0 0 30px rgba(42, 161, 255, 0.2); }
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+        nav { transition: all 0.3s ease; }
+        nav.scrolled { background: rgba(3, 7, 18, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Timeline styles */
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, rgba(42,161,255,0.4), rgba(167,139,250,0.4), rgba(0,255,135,0.4)); transform: translateX(-50%); }
+        @media (max-width: 768px) { .timeline-line { left: 20px; } }
+        .timeline-dot { width: 14px; height: 14px; border-radius: 50%; background: #030712; border: 2px solid #2aa1ff; position: relative; z-index: 2; flex-shrink: 0; }
+        .timeline-dot.active-dot { background: #2aa1ff; box-shadow: 0 0 12px rgba(42,161,255,0.5); }
+        .timeline-item:nth-child(even) .timeline-dot { border-color: #a78bfa; }
+        .timeline-item:nth-child(even) .timeline-dot.active-dot { background: #a78bfa; box-shadow: 0 0 12px rgba(167,139,250,0.5); }
+        .timeline-item:last-child .timeline-dot { border-color: #00ff87; }
+        .timeline-item:last-child .timeline-dot.active-dot { background: #00ff87; box-shadow: 0 0 12px rgba(0,255,135,0.5); }
+
+        .stat-card { position: relative; overflow: hidden; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(42,161,255,0.5), transparent); }
+
+        .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, rgba(42,161,255,0.15), rgba(167,139,250,0.15)); border: 2px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: #e2e8f0; flex-shrink: 0; }
+
+        .tech-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, rgba(42,161,255,0.1), rgba(167,139,250,0.1)); border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        .partner-box { width: 160px; height: 80px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.15); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="mesh-gradient"><div class="mesh-orb orb-1"></div><div class="mesh-orb orb-2"></div><div class="mesh-orb orb-3"></div></div>
+    <div class="noise"></div>
+    <div class="grid-overlay fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-sm">A</div>
+                <span class="font-bold text-lg text-white tracking-tight">ATLAS<span class="text-brand-400"> Trade Brain</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/#features" class="hover:text-white transition">Features</a>
+                <a href="/#pricing" class="hover:text-white transition">Pricing</a>
+                <a href="/docs.html" class="hover:text-white transition">Docs</a>
+                <a href="/blog.html" class="hover:text-white transition">Blog</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25">
+                    Back to Product
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="relative z-10 pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 pill glass text-brand-400 mb-8">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    About ATLAS CORP
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-6">
+                    Built by Engineers<br>
+                    <span class="text-gradient">Who Trade.</span><br>
+                    <span class="text-gray-500">For Traders Who Want</span><br>
+                    <span class="text-gradient">an Edge.</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-10">
+                    ATLAS CORP exists for one reason: to give individual traders the same analytical firepower that
+                    billion-dollar hedge funds take for granted. We are building the infrastructure to democratize
+                    institutional-grade trading AI -- and we are just getting started.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="/#pricing" class="px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25">
+                        Start Trading with ATLAS
+                    </a>
+                    <a href="#team" class="px-8 py-3.5 rounded-xl glass text-gray-300 font-medium hover:text-white transition">
+                        Meet the Team
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MISSION & VISION ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="pill glass text-neon-green mb-4 inline-flex">Why We Exist</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">The Principle That Drives Everything</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 reveal">
+                <!-- Mission -->
+                <div class="glass-card rounded-2xl p-8 sm:p-10">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Our Mission</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Make institutional-grade analysis accessible to every trader, regardless of account size,
+                        technical background, or market experience. The tools that move markets should not be
+                        locked behind seven-figure minimums and Wall Street connections.
+                    </p>
+                    <div class="border-t border-white/5 pt-6">
+                        <p class="text-sm text-gray-500 italic">
+                            "The retail trader's biggest disadvantage has never been capital -- it's been
+                            information asymmetry. We are closing that gap."
+                        </p>
+                    </div>
+                </div>
+                <!-- Vision -->
+                <div class="glass-card rounded-2xl p-8 sm:p-10">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 border border-neon-purple/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-neon-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Our Vision</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        A world where individual traders compete on equal footing with hedge funds. Where
+                        discipline is enforced by code, not willpower. Where every trading decision is backed
+                        by the same depth of analysis that institutions pay millions to access.
+                    </p>
+                    <div class="border-t border-white/5 pt-6">
+                        <p class="text-sm text-gray-500 italic">
+                            "We don't predict markets. We engineer disciplined, data-driven decision-making
+                            systems that remove emotion from the equation."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== COMPANY TIMELINE ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="pill glass text-brand-400 mb-4 inline-flex">Our Journey</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">From Research Lab to 2,800+ Traders</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Every milestone earned. No shortcuts, no hype cycles. Just relentless iteration on a system that works.</p>
+            </div>
+
+            <div class="relative reveal">
+                <!-- Vertical line -->
+                <div class="timeline-line hidden md:block"></div>
+
+                <div class="space-y-12 md:space-y-0">
+                    <!-- 2024 Q3 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="md:text-right md:pr-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 md:justify-end mb-3">
+                                    <span class="font-mono text-xs text-brand-400 bg-brand-500/10 px-2 py-1 rounded">2024 Q3</span>
+                                    <span class="text-sm font-semibold text-white">Founded</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Research phase begins. Core team assembles with a single thesis: retail traders deserve institutional-grade AI. Initial prototyping of the multi-layer analysis pipeline.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot active-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+
+                    <!-- 2024 Q4 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="hidden md:block"></div>
+                        <div class="md:pl-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="font-mono text-xs text-neon-purple bg-neon-purple/10 px-2 py-1 rounded">2024 Q4</span>
+                                    <span class="text-sm font-semibold text-white">Alpha Release</span>
+                                </div>
+                                <p class="text-sm text-gray-400">First working prototype of the 16-layer analysis pipeline. Internal testing across 12 forex pairs. Validation of core scoring engine against 3 years of historical data.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2025 Q1 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="md:text-right md:pr-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 md:justify-end mb-3">
+                                    <span class="font-mono text-xs text-brand-400 bg-brand-500/10 px-2 py-1 rounded">2025 Q1</span>
+                                    <span class="text-sm font-semibold text-white">Private Beta</span>
+                                </div>
+                                <p class="text-sm text-gray-400">50 hand-selected traders gain access. Feedback loop established. Risk validator hardened through real-market stress testing. Zero blown accounts during beta.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot active-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+
+                    <!-- 2025 Q2 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="hidden md:block"></div>
+                        <div class="md:pl-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="font-mono text-xs text-neon-purple bg-neon-purple/10 px-2 py-1 rounded">2025 Q2</span>
+                                    <span class="text-sm font-semibold text-white">Public Beta</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Doors open. 500+ traders onboarded in the first month. Signal accuracy validated across live market conditions. Community-driven feature development begins.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2025 Q3 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="md:text-right md:pr-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 md:justify-end mb-3">
+                                    <span class="font-mono text-xs text-brand-400 bg-brand-500/10 px-2 py-1 rounded">2025 Q3</span>
+                                    <span class="text-sm font-semibold text-white">v2.0 Launch</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Autonomous execution tier goes live. Full MT5 integration with hardcoded risk limits. The engine can now analyze, decide, and execute -- without human intervention.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot active-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+
+                    <!-- 2025 Q4 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="hidden md:block"></div>
+                        <div class="md:pl-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="font-mono text-xs text-neon-purple bg-neon-purple/10 px-2 py-1 rounded">2025 Q4</span>
+                                    <span class="text-sm font-semibold text-white">1,000 Traders</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Four-digit trader milestone reached organically. Zero paid advertising spend. Growth driven entirely by word-of-mouth and verified track record.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2026 Q1 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="md:text-right md:pr-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 md:justify-end mb-3">
+                                    <span class="font-mono text-xs text-brand-400 bg-brand-500/10 px-2 py-1 rounded">2026 Q1</span>
+                                    <span class="text-sm font-semibold text-white">Institutional Tier</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Enterprise-grade tier launches for prop firms and fund managers. Custom risk profiles, multi-account management, and dedicated infrastructure for high-volume operations.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot active-dot" style="position:absolute;left:50%;transform:translateX(-50%);"></div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                    </div>
+
+                    <!-- 2026 Q2 -->
+                    <div class="timeline-item relative md:grid md:grid-cols-2 md:gap-12 md:pb-12">
+                        <div class="hidden md:block"></div>
+                        <div class="md:pl-8">
+                            <div class="glass-card rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="font-mono text-xs text-neon-green bg-neon-green/10 px-2 py-1 rounded">2026 Q2</span>
+                                    <span class="text-sm font-semibold text-white">Today</span>
+                                </div>
+                                <p class="text-sm text-gray-400">2,800+ active traders across 40+ countries. Expansion into crypto markets with unified forex + crypto intelligence. And still growing -- every single week.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-start justify-start pt-6">
+                            <div class="timeline-dot active-dot" style="position:absolute;left:50%;transform:translateX(-50%);border-color:#00ff87;background:#00ff87;box-shadow:0 0 12px rgba(0,255,135,0.5);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile timeline (simplified) -->
+                <div class="md:hidden space-y-6 border-l-2 border-brand-500/30 pl-6 ml-4">
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-brand-400">2024 Q3</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Founded</h4>
+                        <p class="text-xs text-gray-500 mt-1">Research phase begins. Core team assembles.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-neon-purple border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-neon-purple">2024 Q4</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Alpha Release</h4>
+                        <p class="text-xs text-gray-500 mt-1">First 16-layer pipeline prototype.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-brand-400">2025 Q1</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Private Beta</h4>
+                        <p class="text-xs text-gray-500 mt-1">50 hand-selected traders. Zero blown accounts.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-neon-purple border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-neon-purple">2025 Q2</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Public Beta</h4>
+                        <p class="text-xs text-gray-500 mt-1">500+ traders onboarded in first month.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-brand-400">2025 Q3</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">v2.0 Launch</h4>
+                        <p class="text-xs text-gray-500 mt-1">Autonomous execution tier goes live.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-neon-purple border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-neon-purple">2025 Q4</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">1,000 Traders</h4>
+                        <p class="text-xs text-gray-500 mt-1">Milestone reached with zero paid ads.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-dark-950"></div>
+                        <span class="font-mono text-xs text-brand-400">2026 Q1</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Institutional Tier</h4>
+                        <p class="text-xs text-gray-500 mt-1">Enterprise launch for prop firms.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 w-3 h-3 rounded-full bg-neon-green border-2 border-dark-950 shadow-[0_0_8px_rgba(0,255,135,0.4)]"></div>
+                        <span class="font-mono text-xs text-neon-green">2026 Q2</span>
+                        <h4 class="text-sm font-semibold text-white mt-1">Today</h4>
+                        <p class="text-xs text-gray-500 mt-1">2,800+ traders. Crypto expansion live.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== LEADERSHIP TEAM ===================== -->
+    <section id="team" class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="pill glass text-neon-purple mb-4 inline-flex">Leadership</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">The People Behind the Engine</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">A team of traders, engineers, and researchers united by a single conviction: AI should serve the individual, not just the institution.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- CEO -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="team-avatar mx-auto mb-5 group-hover:border-brand-400/40 transition-colors">
+                        <span class="text-gradient">AK</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 pill bg-brand-500/10 text-brand-400 mb-3">
+                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        CEO &amp; Founder
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Arun Kapoor</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Building the future of autonomous trading. Former quant trader turned founder. Believes every retail trader deserves institutional firepower.</p>
+                    <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+                        <a href="#" class="text-gray-600 hover:text-brand-400 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                        <a href="#" class="text-gray-600 hover:text-brand-400 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- CTO -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="team-avatar mx-auto mb-5 group-hover:border-neon-purple/40 transition-colors">
+                        <span class="text-gradient">ML</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 pill bg-neon-purple/10 text-neon-purple mb-3">
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        CTO
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Marcus Lin</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">15 years in quantitative finance and ML infrastructure. Architect of the 16-layer pipeline. Previously built execution systems at Two Sigma.</p>
+                    <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+                        <a href="#" class="text-gray-600 hover:text-neon-purple transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                        <a href="#" class="text-gray-600 hover:text-neon-purple transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- Head of Research -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="team-avatar mx-auto mb-5 group-hover:border-neon-green/40 transition-colors">
+                        <span class="text-gradient">EP</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 pill bg-neon-green/10 text-neon-green mb-3">
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        Head of Research
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Dr. Elena Petrov</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">PhD in computational finance from ETH Zurich. 40+ published papers on stochastic modeling and market microstructure. Designs ATLAS's scoring algorithms.</p>
+                    <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+                        <a href="#" class="text-gray-600 hover:text-neon-green transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- VP Engineering -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="team-avatar mx-auto mb-5 group-hover:border-brand-400/40 transition-colors">
+                        <span class="text-gradient">JC</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 pill bg-brand-500/10 text-brand-400 mb-3">
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        VP of Engineering
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">James Chen</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Ex-Goldman Sachs. Built HFT systems processing 1M+ orders per day. Now ensures ATLAS infrastructure runs at institutional reliability and sub-50ms latency.</p>
+                    <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/5">
+                        <a href="#" class="text-gray-600 hover:text-brand-400 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                        <a href="#" class="text-gray-600 hover:text-brand-400 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== BY THE NUMBERS ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="pill glass text-brand-400 mb-4 inline-flex">Traction</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">By the Numbers</h2>
+                <p class="text-gray-400 mt-4">Real metrics. No vanity numbers.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 reveal">
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2" data-count="2847">2,847</p>
+                    <p class="text-sm text-gray-400 font-medium">Active Traders</p>
+                    <p class="text-xs text-gray-600 mt-1">Across 40+ countries</p>
+                </div>
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2">$4.2M+</p>
+                    <p class="text-sm text-gray-400 font-medium">Capital Under Analysis</p>
+                    <p class="text-xs text-gray-600 mt-1">Growing monthly</p>
+                </div>
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2">16</p>
+                    <p class="text-sm text-gray-400 font-medium">Analysis Layers</p>
+                    <p class="text-xs text-gray-600 mt-1">Proprietary pipeline</p>
+                </div>
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2">99.97%</p>
+                    <p class="text-sm text-gray-400 font-medium">Uptime</p>
+                    <p class="text-xs text-gray-600 mt-1">Since public launch</p>
+                </div>
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2">24/5</p>
+                    <p class="text-sm text-gray-400 font-medium">Market Coverage</p>
+                    <p class="text-xs text-gray-600 mt-1">Full forex session coverage</p>
+                </div>
+                <div class="stat-card glass-card rounded-2xl p-6 sm:p-8 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-gradient mb-2">&lt;50ms</p>
+                    <p class="text-sm text-gray-400 font-medium">Execution Latency</p>
+                    <p class="text-xs text-gray-600 mt-1">Signal to order placement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TECHNOLOGY ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="pill glass text-neon-green mb-4 inline-flex">Infrastructure</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Technology Stack</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Enterprise infrastructure built for reliability, speed, and security. Every component is designed to operate at institutional scale.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- AI/ML Pipeline -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">AI/ML Pipeline</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Proprietary 16-layer scoring engine combining technical analysis, sentiment analysis, order flow modeling, and regime detection. Continuously retrained on live market data.</p>
+                </div>
+
+                <!-- Real-time Data -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-neon-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">Real-time Data Processing</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Sub-millisecond tick processing with multi-source data aggregation. Price feeds, economic calendars, and institutional flow signals merged into a unified decision stream.</p>
+                </div>
+
+                <!-- MT5 API -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-neon-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">MT5 Direct API</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Native MetaTrader 5 integration via direct API connection. No bridges, no middlemen. Order placement, position management, and account monitoring in real time.</p>
+                </div>
+
+                <!-- Encryption -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">End-to-end Encryption</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">AES-256 encryption at rest and in transit. All API credentials are vault-stored and never logged. We cannot see your broker credentials -- by design.</p>
+                </div>
+
+                <!-- SOC 2 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-neon-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">SOC 2 Compliance</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">SOC 2 Type II compliant infrastructure with continuous monitoring, access controls, and audit logging. Your data security is non-negotiable.</p>
+                </div>
+
+                <!-- Redundancy -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="tech-icon mb-5">
+                        <svg class="w-6 h-6 text-neon-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">Multi-region Redundancy</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Distributed across multiple availability zones with automatic failover. Hot standby systems ensure zero downtime during infrastructure events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INVESTORS & PARTNERS ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal">
+                <span class="pill glass text-brand-400 mb-4 inline-flex">Backing</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Investors &amp; Partners</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-12">
+                    Currently bootstrapped and profitable. We chose to build revenue before raising capital -- proving the model works with real traders and real money before inviting outside investment. Strategic partnerships welcome.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+                    <div class="partner-box">Partner Logo</div>
+                    <div class="partner-box">Partner Logo</div>
+                    <div class="partner-box">Partner Logo</div>
+                    <div class="partner-box">Partner Logo</div>
+                    <div class="partner-box">Partner Logo</div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 max-w-xl mx-auto">
+                    <p class="text-sm text-gray-400 mb-4">Interested in partnering or investing?</p>
+                    <a href="mailto:partners@atlascorp.ai" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 font-medium text-sm hover:bg-brand-600/30 hover:border-brand-500/50 transition-all">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        partners@atlascorp.ai
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CAREERS ===================== -->
+    <section id="careers" class="relative z-10 py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
+                    <!-- Background accent -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-transparent to-neon-purple/5 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="pill glass text-neon-green mb-6 inline-flex">We're Hiring</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Join the Mission</h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                            We are always looking for exceptional talent in quantitative research, ML engineering,
+                            and full-stack development. If you believe AI should serve the individual trader
+                            -- not just the institution -- we want to hear from you.
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto">
+                            <div class="glass rounded-xl p-4">
+                                <p class="text-white font-semibold text-sm mb-1">Quantitative Research</p>
+                                <p class="text-xs text-gray-500">Signal discovery, alpha research</p>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <p class="text-white font-semibold text-sm mb-1">ML Engineering</p>
+                                <p class="text-xs text-gray-500">Pipeline, training, deployment</p>
+                            </div>
+                            <div class="glass rounded-xl p-4">
+                                <p class="text-white font-semibold text-sm mb-1">Full-Stack Dev</p>
+                                <p class="text-xs text-gray-500">Dashboard, API, infrastructure</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a href="mailto:careers@atlascorp.ai" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                careers@atlascorp.ai
+                            </a>
+                            <p class="text-xs text-gray-600">Remote-first. Global team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRESS & MEDIA ===================== -->
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="reveal">
+                <div class="glass-card rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10">
+                    <div class="flex-1">
+                        <span class="pill glass text-neon-purple mb-4 inline-flex">Press &amp; Media</span>
+                        <h3 class="text-xl font-bold text-white mb-2">Media Inquiries</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            For press inquiries, interviews, or partnership announcements, reach out to our communications team. We are happy to provide company information, executive quotes, and product details.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-3 flex-shrink-0">
+                        <a href="mailto:press@atlascorp.ai" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass text-gray-300 font-medium text-sm hover:text-white hover:border-white/20 transition">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            press@atlascorp.ai
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass text-gray-300 font-medium text-sm hover:text-white hover:border-white/20 transition">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Download Media Kit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="relative z-10 border-t border-white/5 py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-xs">A</div>
+                        <span class="font-bold text-white">ATLAS CORP</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Building autonomous AI agents for financial markets. Institutional-grade technology for every trader.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://twitter.com/ATLASCorpAI" class="text-gray-600 hover:text-white transition" title="Twitter/X">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/atlascorp-ai" class="text-gray-600 hover:text-white transition" title="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="https://t.me/atlastradebrain" class="text-gray-600 hover:text-white transition" title="Telegram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                        <a href="https://github.com/atlas-corp-ai" class="text-gray-600 hover:text-white transition" title="GitHub">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="/#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="/#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="/#performance" class="hover:text-white transition">Performance</a></li>
+                        <li><a href="/compare.html" class="hover:text-white transition">Compare</a></li>
+                        <li><a href="/docs.html" class="hover:text-white transition">API Docs</a></li>
+                        <li><a href="/blog.html" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="/about.html" class="text-white font-medium">About ATLAS CORP</a></li>
+                        <li><a href="/about.html#team" class="hover:text-white transition">Team</a></li>
+                        <li><a href="/about.html#careers" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="mailto:press@atlascorp.ai" class="hover:text-white transition">Press</a></li>
+                        <li><a href="mailto:partners@atlascorp.ai" class="hover:text-white transition">Partnerships</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="mailto:support@atlascorp.ai" class="hover:text-white transition">Email Support</a></li>
+                        <li><a href="https://t.me/atlastradebrain" class="hover:text-white transition">Telegram Community</a></li>
+                        <li><a href="/#faq" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="/docs.html#setup" class="hover:text-white transition">Setup Guide</a></li>
+                        <li><a href="https://status.atlascorp.ai" class="hover:text-white transition">System Status</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="/terms.html" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="/risk.html" class="hover:text-white transition">Risk Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Compliance Bar -->
+            <div class="border-t border-white/5 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-gray-600">&copy; 2026 ATLAS CORP. All rights reserved.</p>
+                    <div class="flex items-center gap-6 text-xs text-gray-600">
+                        <span class="flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            SSL Secured
+                        </span>
+                        <span>GDPR Compliant</span>
+                        <span>SOC 2 Type II</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-700 mt-4 leading-relaxed max-w-4xl">
+                    Trading foreign exchange on margin carries a high level of risk, and may not be suitable for all investors. Past performance is not indicative of future results. The high degree of leverage can work against you as well as for you. ATLAS Trade Brain is a trading analysis and automation tool -- it does not provide financial advice. Consult a licensed financial advisor before making investment decisions.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script>
+        // Scroll-triggered reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

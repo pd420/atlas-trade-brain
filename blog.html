@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATLAS Intelligence Hub — Market Insights & Trading Education | ATLAS Trade Brain</title>
+    <meta name="description" content="Market insights, trading education, and product updates from the ATLAS research team. Weekly analysis, AI trading deep dives, and performance reports.">
+    <meta name="keywords" content="AI trading blog, forex education, smart money concepts, trading AI research, ATLAS Trade Brain blog">
+    <meta name="author" content="ATLAS CORP">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atlas-trade-brain.netlify.app/blog">
+
+    <meta property="og:title" content="ATLAS Intelligence Hub — Market Insights & Trading Education">
+    <meta property="og:description" content="Market insights, trading education, and product updates from the ATLAS research team.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://atlas-trade-brain.netlify.app/blog">
+    <meta property="og:site_name" content="ATLAS Trade Brain">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#2aa1ff',
+                            purple: '#a78bfa',
+                            green: '#00ff87',
+                            amber: '#f59e0b',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        },
+                        surface: '#030712',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2aa1ff, #a78bfa, #00ff87);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-hover {
+            transition: all 0.3s ease;
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-box {
+            background: linear-gradient(135deg, #2aa1ff, #a78bfa, #00ff87);
+        }
+
+        .pill-btn {
+            transition: all 0.2s ease;
+        }
+        .pill-btn:hover,
+        .pill-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .badge-research { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
+        .badge-education { background: rgba(42, 161, 255, 0.15); color: #2aa1ff; }
+        .badge-product { background: rgba(0, 255, 135, 0.15); color: #00ff87; }
+        .badge-performance { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .badge-guide { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+        .badge-technical { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+        .featured-glow {
+            position: relative;
+        }
+        .featured-glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 1rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(42, 161, 255, 0.3), rgba(167, 139, 250, 0.3), rgba(0, 255, 135, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .subscribe-input:focus {
+            outline: none;
+            border-color: #2aa1ff;
+            box-shadow: 0 0 0 3px rgba(42, 161, 255, 0.15);
+        }
+
+        .subscribe-btn {
+            background: linear-gradient(135deg, #2aa1ff, #a78bfa);
+            transition: all 0.2s ease;
+        }
+        .subscribe-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .read-link {
+            transition: all 0.2s ease;
+        }
+        .read-link:hover {
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Nav -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/[0.06]">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="logo-box w-8 h-8 rounded-lg flex items-center justify-center font-bold text-surface text-sm">A</div>
+                <span class="font-semibold text-white tracking-tight">ATLAS Trade Brain</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+                <a href="/" class="hover:text-white transition-colors">Home</a>
+                <a href="/blog.html" class="text-white">Blog</a>
+                <a href="/#features" class="hover:text-white transition-colors">Features</a>
+                <a href="/#pricing" class="hover:text-white transition-colors">Pricing</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white" aria-label="Toggle mobile menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.06] px-6 py-4 space-y-3 text-sm">
+            <a href="/" class="block text-slate-400 hover:text-white transition-colors">Home</a>
+            <a href="/blog.html" class="block text-white">Blog</a>
+            <a href="/#features" class="block text-slate-400 hover:text-white transition-colors">Features</a>
+            <a href="/#pricing" class="block text-slate-400 hover:text-white transition-colors">Pricing</a>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+
+        <!-- Hero -->
+        <section class="py-20 px-6">
+            <div class="max-w-6xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="gradient-text">ATLAS Intelligence Hub</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    Market insights, trading education, and product updates from the ATLAS research team.
+                </p>
+            </div>
+        </section>
+
+        <!-- Category Filter -->
+        <section class="px-6 pb-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-wrap gap-3 justify-center" id="category-filters">
+                    <button class="pill-btn active glass px-5 py-2 rounded-full text-sm font-medium text-white border border-white/[0.06]" data-category="all">All</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="research">Research</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="education">Education</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="product">Product Updates</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="performance">Performance</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="guide">Guides</button>
+                    <button class="pill-btn glass px-5 py-2 rounded-full text-sm font-medium text-slate-400 border border-white/[0.06]" data-category="technical">Technical</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Article -->
+        <section class="px-6 pb-16" id="articles-container">
+            <div class="max-w-6xl mx-auto">
+                <article class="featured-glow glass glass-hover rounded-2xl p-8 md:p-10 mb-16" data-category="research">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="badge-research text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Research</span>
+                                <span class="text-xs text-slate-500">Featured</span>
+                            </div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">
+                                Why 94% of Retail Traders Lose &mdash; And How AI Changes the Equation
+                            </h2>
+                            <div class="flex items-center gap-4 text-sm text-slate-500 mb-5">
+                                <time datetime="2026-05-05">May 5, 2026</time>
+                                <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                                <span>8 min read</span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed mb-6 max-w-2xl">
+                                Emotional trading, inconsistent risk management, and pattern blindness account for most losses. Here's how a 16-layer AI pipeline addresses each failure mode.
+                            </p>
+                            <a href="#" class="read-link inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:text-brand-purple">
+                                Read Article
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                        <div class="hidden md:block w-64 h-48 rounded-xl bg-gradient-to-br from-brand-purple/20 via-brand-blue/10 to-brand-green/20 flex-shrink-0 border border-white/[0.04] flex items-center justify-center">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <svg class="w-16 h-16 text-brand-purple/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article Grid -->
+                <div class="grid md:grid-cols-2 gap-6" id="article-grid">
+
+                    <!-- Article 1: Education -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="education">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-education text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Education</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            Understanding Smart Money Concepts in Forex
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-04-28">Apr 28, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>12 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            Institutional order flow, liquidity pools, and market structure breaks explained. Learn the framework that powers ATLAS pattern recognition.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-blue font-medium text-sm hover:text-brand-purple">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                    <!-- Article 2: Product Update -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="product">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-product text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Product Update</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            ATLAS v3.2 Release: New Liquidity Detection Engine
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-04-21">Apr 21, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>4 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            Our latest release introduces real-time liquidity sweep detection, improved order block identification, and 23% faster signal generation.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-green font-medium text-sm hover:text-emerald-400">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                    <!-- Article 3: Research -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="research">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-research text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Research</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            Risk Management: The Only Edge That Never Expires
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-04-15">Apr 15, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>10 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            Position sizing, drawdown limits, and correlation-aware exposure management. Why our hardcoded risk engine is the most important layer in the pipeline.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-purple font-medium text-sm hover:text-purple-300">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                    <!-- Article 4: Technical Deep Dive -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="technical">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-technical text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Technical Deep Dive</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            How Our 16-Layer Pipeline Scores Every Trade
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-04-08">Apr 8, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>15 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            From raw price data to final execution: a technical walkthrough of the ATLAS scoring engine, including confluence detection, probability weighting, and kill-switch logic.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-amber font-medium text-sm hover:text-yellow-300">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                    <!-- Article 5: Performance -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="performance">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-performance text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Performance</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            Monthly Performance Review: March 2026 (+7.8%)
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-04-02">Apr 2, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>6 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            Full transparency report: 142 signals, 68% win rate, max drawdown 2.1%. Pair-by-pair breakdown and lessons from three losing streaks.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-emerald font-medium text-sm hover:text-green-300">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                    <!-- Article 6: Guide -->
+                    <article class="glass glass-hover rounded-2xl p-7 flex flex-col" data-category="guide">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="badge-guide text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Guide</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 leading-snug">
+                            From Manual Trading to AI: A Beginner's Migration Guide
+                        </h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <time datetime="2026-03-25">Mar 25, 2026</time>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <span>9 min read</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1 line-clamp-2">
+                            Step-by-step guide to transitioning from discretionary trading. How to set up ATLAS, configure risk parameters, and trust the system without micromanaging.
+                        </p>
+                        <a href="#" class="read-link inline-flex items-center gap-2 text-brand-cyan font-medium text-sm hover:text-cyan-300">
+                            Read
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="px-6 py-20">
+            <div class="max-w-2xl mx-auto">
+                <div class="glass rounded-2xl p-8 md:p-10 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-blue/20 to-brand-purple/20 border border-white/[0.06] flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-6 h-6 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Get weekly market insights from our research team</h2>
+                    <p class="text-slate-400 text-sm mb-8">Join 2,400+ traders. No spam. Unsubscribe anytime.</p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSubscribe(event)">
+                        <label for="email-input" class="sr-only">Email address</label>
+                        <input
+                            id="email-input"
+                            type="email"
+                            required
+                            placeholder="you@example.com"
+                            class="subscribe-input flex-1 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder:text-slate-500 transition-all"
+                        >
+                        <button type="submit" class="subscribe-btn px-6 py-3 rounded-xl text-sm font-semibold text-white whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p id="subscribe-success" class="hidden text-brand-green text-sm mt-4 font-medium">You're in. Check your inbox for confirmation.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/[0.06] mt-8">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="logo-box w-7 h-7 rounded-lg flex items-center justify-center font-bold text-surface text-xs">A</div>
+                    <span class="text-sm text-slate-500">&copy; 2026 ATLAS CORP. All rights reserved.</span>
+                </div>
+                <nav class="flex items-center gap-6 text-sm text-slate-500" aria-label="Footer navigation">
+                    <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/risk.html" class="hover:text-white transition-colors">Risk Disclosure</a>
+                </nav>
+            </div>
+            <div class="mt-8 pt-6 border-t border-white/[0.04]">
+                <p class="text-xs text-slate-600 text-center leading-relaxed max-w-3xl mx-auto">
+                    Trading involves substantial risk and is not suitable for every investor. Past performance does not guarantee future results. Content on this page is for educational purposes only and does not constitute financial advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Category filter
+        const filterButtons = document.querySelectorAll('#category-filters button');
+        const featuredArticle = document.querySelector('[data-category].featured-glow')?.closest('article') || document.querySelector('.featured-glow').parentElement || document.querySelector('.featured-glow');
+        const gridArticles = document.querySelectorAll('#article-grid article');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'text-white');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('active', 'text-white');
+                btn.classList.remove('text-slate-400');
+
+                const category = btn.dataset.category;
+                const allArticles = document.querySelectorAll('[data-category]');
+
+                allArticles.forEach(article => {
+                    if (category === 'all' || article.dataset.category === category) {
+                        article.style.display = '';
+                    } else {
+                        article.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Newsletter form
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const form = document.getElementById('newsletter-form');
+            const success = document.getElementById('subscribe-success');
+            form.style.display = 'none';
+            success.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

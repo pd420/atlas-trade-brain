@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Documentation — ATLAS Trade Brain API | ATLAS CORP</title>
+    <meta name="description" content="Complete API documentation for ATLAS Trade Brain. REST endpoints, webhook events, MT5 integration guides, SDKs, and code examples.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atlas-trade-brain.netlify.app/docs.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: { 50:'#eef9ff',100:'#d8f1ff',200:'#b9e7ff',300:'#89d9ff',400:'#52c1ff',500:'#2aa1ff',600:'#1482f5',700:'#0d6ae1',800:'#1156b6',900:'#144a8f' },
+                        neon: { green:'#00ff87', blue:'#60a5fa', purple:'#a78bfa', pink:'#f472b6', cyan:'#22d3ee' },
+                        dark: { 950:'#030712', 900:'#0a0f1a', 800:'#111827', 700:'#1e293b', 600:'#334155' }
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #030712; color: #e2e8f0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* Glass */
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); }
+        .glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card:hover { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%); border-color: rgba(42, 161, 255, 0.3); transform: translateY(-4px); box-shadow: 0 20px 60px -15px rgba(42, 161, 255, 0.15); }
+
+        /* Background */
+        .mesh-gradient { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .mesh-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.12; }
+        .orb-1 { width: 600px; height: 600px; background: #2aa1ff; top: -200px; right: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: #a78bfa; bottom: -100px; left: -200px; }
+        .orb-3 { width: 400px; height: 400px; background: #00ff87; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.06; }
+        .grid-overlay { background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+
+        /* Typography */
+        .text-gradient { background: linear-gradient(135deg, #2aa1ff, #a78bfa, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* Code blocks */
+        .code-block { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; line-height: 1.7; overflow-x: auto; }
+        .code-block pre { padding: 1.25rem 1.5rem; }
+        .code-header { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #94a3b8; }
+        .code-header button { background: none; border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 0.25rem 0.625rem; border-radius: 6px; font-size: 0.6875rem; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+        .code-header button:hover { border-color: rgba(42,161,255,0.4); color: #e2e8f0; }
+        .code-header button.copied { border-color: rgba(0,255,135,0.4); color: #00ff87; }
+
+        /* Syntax colors */
+        .syn-key { color: #a78bfa; }
+        .syn-str { color: #00ff87; }
+        .syn-num { color: #f472b6; }
+        .syn-cmt { color: #475569; }
+        .syn-fn { color: #22d3ee; }
+        .syn-kw { color: #60a5fa; }
+        .syn-op { color: #94a3b8; }
+        .syn-bool { color: #fb923c; }
+
+        /* Method badges */
+        .badge-get { background: rgba(0,255,135,0.15); color: #00ff87; border: 1px solid rgba(0,255,135,0.25); }
+        .badge-post { background: rgba(42,161,255,0.15); color: #2aa1ff; border: 1px solid rgba(42,161,255,0.25); }
+        .badge-delete { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
+
+        /* Sidebar */
+        .sidebar-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.8125rem; color: #94a3b8; transition: all 0.2s; border-left: 2px solid transparent; text-decoration: none; }
+        .sidebar-link:hover { color: #e2e8f0; background: rgba(255,255,255,0.03); }
+        .sidebar-link.active { color: #2aa1ff; background: rgba(42,161,255,0.08); border-left-color: #2aa1ff; }
+        .sidebar-section { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; padding: 0.5rem 1rem; margin-top: 1.25rem; }
+        .sidebar-section:first-child { margin-top: 0; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Nav scroll effect */
+        nav.scrolled { background: rgba(3, 7, 18, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        /* Endpoint card */
+        .endpoint-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; transition: all 0.3s; }
+        .endpoint-card:hover { border-color: rgba(255,255,255,0.12); }
+        .endpoint-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+        /* Table */
+        .docs-table { width: 100%; border-collapse: collapse; }
+        .docs-table th { text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; padding: 0.875rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .docs-table td { padding: 0.875rem 1.25rem; font-size: 0.875rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .docs-table tr:last-child td { border-bottom: none; }
+        .docs-table tbody tr { transition: background 0.2s; }
+        .docs-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+        /* Step */
+        .step-number { width: 2.5rem; height: 2.5rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; }
+
+        /* Mobile sidebar toggle */
+        @media (max-width: 1023px) {
+            .sidebar-panel { display: none; }
+            .sidebar-panel.open { display: block; position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 60; background: #0a0f1a; border-right: 1px solid rgba(255,255,255,0.06); overflow-y: auto; padding-top: 5rem; }
+            .sidebar-backdrop { display: none; }
+            .sidebar-backdrop.open { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.6); }
+        }
+
+        /* Smooth scroll offset for anchor targets */
+        section[id] { scroll-margin-top: 6rem; }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="mesh-gradient"><div class="mesh-orb orb-1"></div><div class="mesh-orb orb-2"></div><div class="mesh-orb orb-3"></div></div>
+    <div class="noise"></div>
+    <div class="grid-overlay fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-sm">A</div>
+                <span class="font-bold text-lg text-white tracking-tight">ATLAS<span class="text-brand-400"> Trade Brain</span></span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-sm text-gray-400">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="#api-reference" class="text-white transition">API Reference</a>
+                <a href="#webhooks" class="hover:text-white transition">Webhooks</a>
+                <a href="#mt5-setup" class="hover:text-white transition">MT5 Setup</a>
+                <a href="#sdks" class="hover:text-white transition">SDKs</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle" class="lg:hidden w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/20 transition">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+                </button>
+                <a href="https://app.atlas-trade-brain.com" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-500 to-neon-purple hover:opacity-90 transition">
+                    Get API Key
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Backdrop (mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main layout -->
+    <div class="relative z-10 pt-24 flex max-w-[1440px] mx-auto">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar-panel w-[260px] flex-shrink-0 lg:block">
+            <div class="lg:sticky lg:top-24 lg:h-[calc(100vh-6rem)] lg:overflow-y-auto px-4 pb-8">
+                <nav aria-label="Documentation navigation">
+                    <div class="sidebar-section">Getting Started</div>
+                    <a href="#quick-start" class="sidebar-link active" data-section="quick-start">Quick Start</a>
+                    <a href="#authentication" class="sidebar-link" data-section="authentication">Authentication</a>
+
+                    <div class="sidebar-section">API Reference</div>
+                    <a href="#get-signals" class="sidebar-link" data-section="get-signals">GET /signals</a>
+                    <a href="#get-signal-detail" class="sidebar-link" data-section="get-signal-detail">GET /signals/:id</a>
+                    <a href="#post-subscribe" class="sidebar-link" data-section="post-subscribe">POST /subscribe</a>
+                    <a href="#get-performance" class="sidebar-link" data-section="get-performance">GET /performance</a>
+                    <a href="#get-account-status" class="sidebar-link" data-section="get-account-status">GET /account/status</a>
+                    <a href="#post-mt5-connect" class="sidebar-link" data-section="post-mt5-connect">POST /mt5/connect</a>
+
+                    <div class="sidebar-section">Webhooks</div>
+                    <a href="#webhooks" class="sidebar-link" data-section="webhooks">Event Types</a>
+                    <a href="#webhook-payloads" class="sidebar-link" data-section="webhook-payloads">Payloads</a>
+
+                    <div class="sidebar-section">Guides</div>
+                    <a href="#mt5-setup" class="sidebar-link" data-section="mt5-setup">MT5 Integration</a>
+                    <a href="#sdks" class="sidebar-link" data-section="sdks">SDKs &amp; Libraries</a>
+
+                    <div class="sidebar-section">Reference</div>
+                    <a href="#rate-limits" class="sidebar-link" data-section="rate-limits">Rate Limits</a>
+                    <a href="#error-codes" class="sidebar-link" data-section="error-codes">Error Codes</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="flex-1 min-w-0 px-6 lg:px-12 pb-24">
+
+            <!-- Hero -->
+            <section class="mb-20">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase mb-6" style="background:rgba(42,161,255,0.1);border:1px solid rgba(42,161,255,0.2);color:#2aa1ff;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h6M4 10h4M2 2h10a1 1 0 011 1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1z"/></svg>
+                    API v1.0 &mdash; Stable
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="text-gradient">Developer</span><br>Documentation
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl leading-relaxed mb-8">
+                    Integrate institutional-grade AI trading signals into your platform. Real-time market analysis, automated MT5 execution, and performance tracking through a simple REST API.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#quick-start" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-500 to-neon-purple hover:opacity-90 transition">
+                        Quick Start Guide
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg>
+                    </a>
+                    <a href="#api-reference" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-gray-300 border border-white/10 hover:border-white/20 hover:text-white transition">
+                        API Reference
+                    </a>
+                </div>
+            </section>
+
+            <!-- Quick Start -->
+            <section id="quick-start" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">Quick Start</h2>
+                <p class="text-gray-400 mb-10">Get up and running with ATLAS Trade Brain in three steps.</p>
+
+                <div class="space-y-8">
+                    <!-- Step 1 -->
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-brand-500 to-neon-purple text-white mt-1">1</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Get Your API Key</h3>
+                            <p class="text-sm text-gray-400 mb-4">Sign up at <span class="text-brand-400">app.atlas-trade-brain.com</span> and generate an API key from your dashboard. Your key grants access to all endpoints matching your subscription tier.</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>bash</span>
+                                    <button onclick="copyCode(this)">Copy</button>
+                                </div>
+<pre><span class="syn-cmt"># Store your API key as an environment variable</span>
+<span class="syn-kw">export</span> ATLAS_API_KEY=<span class="syn-str">"atb_live_k7x9m2p4..."</span></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-neon-purple to-neon-pink text-white mt-1">2</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Configure MT5 Connection</h3>
+                            <p class="text-sm text-gray-400 mb-4">Connect your MetaTrader 5 account to enable automated trade execution. ATLAS validates broker compatibility and configures optimal settings.</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>bash</span>
+                                    <button onclick="copyCode(this)">Copy</button>
+                                </div>
+<pre><span class="syn-kw">curl</span> -X POST https://api.atlas-trade-brain.com/v1/mt5/connect \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span> \
+  -H <span class="syn-str">"Content-Type: application/json"</span> \
+  -d <span class="syn-str">'{
+    "broker": "ICMarkets",
+    "login": 51234567,
+    "server": "ICMarketsSC-Demo",
+    "password_encrypted": "enc_..."
+  }'</span></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-emerald-500 to-neon-green text-dark-950 mt-1">3</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Start Receiving Signals</h3>
+                            <p class="text-sm text-gray-400 mb-4">Subscribe to the signal stream and start receiving real-time AI-generated trade setups with full reasoning and risk scoring.</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>python</span>
+                                    <button onclick="copyCode(this)">Copy</button>
+                                </div>
+<pre><span class="syn-kw">import</span> atlas
+
+client = atlas.<span class="syn-fn">Client</span>(api_key=<span class="syn-str">"atb_live_k7x9m2p4..."</span>)
+
+<span class="syn-cmt"># Get latest active signals</span>
+signals = client.signals.<span class="syn-fn">list</span>(status=<span class="syn-str">"active"</span>)
+
+<span class="syn-kw">for</span> signal <span class="syn-kw">in</span> signals:
+    <span class="syn-fn">print</span>(f<span class="syn-str">"{signal.pair} {signal.direction} @ {signal.entry}"</span>)
+    <span class="syn-fn">print</span>(f<span class="syn-str">"  Score: {signal.composite_score}/100"</span>)
+    <span class="syn-fn">print</span>(f<span class="syn-str">"  SL: {signal.stop_loss}  TP: {signal.take_profit}"</span>)</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authentication -->
+            <section id="authentication" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">Authentication</h2>
+                <p class="text-gray-400 mb-8">All API requests require a Bearer token in the Authorization header. Tokens are generated from your ATLAS dashboard and are scoped to your subscription tier.</p>
+
+                <div class="code-block mb-6">
+                    <div class="code-header">
+                        <span>HTTP Header</span>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre>Authorization: Bearer atb_live_k7x9m2p4q8r1s5t3u6v0w2x7y9z...</pre>
+                </div>
+
+                <div class="rounded-xl p-5 mb-6" style="background:rgba(42,161,255,0.06);border:1px solid rgba(42,161,255,0.15);">
+                    <div class="flex gap-3">
+                        <svg class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+                        <div>
+                            <p class="text-sm font-semibold text-brand-400 mb-1">Key Prefixes</p>
+                            <p class="text-sm text-gray-400"><code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">atb_live_</code> for production keys. <code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">atb_test_</code> for sandbox keys. Test keys return simulated data and never execute real trades.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Example Request</span>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><span class="syn-kw">curl</span> https://api.atlas-trade-brain.com/v1/account/status \
+  -H <span class="syn-str">"Authorization: Bearer atb_live_k7x9m2p4..."</span></pre>
+                </div>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api-reference" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">API Reference</h2>
+                <p class="text-gray-400 mb-3">Base URL: <code class="font-mono text-sm text-brand-300 bg-white/5 px-2 py-1 rounded">https://api.atlas-trade-brain.com/v1</code></p>
+                <p class="text-gray-500 text-sm mb-10">All responses return JSON. Timestamps are ISO 8601 in UTC.</p>
+
+                <div class="space-y-10">
+
+                    <!-- GET /signals -->
+                    <div id="get-signals" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-get inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">GET</span>
+                            <code class="font-mono text-sm text-white">/api/v1/signals</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Get active signals</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Returns a paginated list of active and recent trading signals with composite scoring, risk metrics, and AI reasoning.</p>
+
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Query Parameters</h4>
+                            <div class="rounded-lg overflow-hidden mb-6" style="border:1px solid rgba(255,255,255,0.06);">
+                                <table class="docs-table">
+                                    <thead><tr style="background:rgba(255,255,255,0.02);"><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code class="font-mono text-xs text-neon-cyan">status</code></td><td class="text-gray-500 text-xs">string</td><td class="text-gray-400">Filter by status: <code class="text-xs bg-white/5 px-1 rounded">active</code>, <code class="text-xs bg-white/5 px-1 rounded">closed</code>, <code class="text-xs bg-white/5 px-1 rounded">expired</code></td></tr>
+                                        <tr><td><code class="font-mono text-xs text-neon-cyan">pair</code></td><td class="text-gray-500 text-xs">string</td><td class="text-gray-400">Filter by currency pair, e.g. <code class="text-xs bg-white/5 px-1 rounded">EURUSD</code></td></tr>
+                                        <tr><td><code class="font-mono text-xs text-neon-cyan">min_score</code></td><td class="text-gray-500 text-xs">integer</td><td class="text-gray-400">Minimum composite score (0-100)</td></tr>
+                                        <tr><td><code class="font-mono text-xs text-neon-cyan">limit</code></td><td class="text-gray-500 text-xs">integer</td><td class="text-gray-400">Results per page (default: 20, max: 100)</td></tr>
+                                        <tr><td><code class="font-mono text-xs text-neon-cyan">offset</code></td><td class="text-gray-500 text-xs">integer</td><td class="text-gray-400">Pagination offset</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> <span class="syn-str">"https://api.atlas-trade-brain.com/v1/signals?status=active&min_score=75"</span> \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 200 OK</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"data"</span>: [
+    {
+      <span class="syn-key">"id"</span>: <span class="syn-str">"sig_8k2m4n6p"</span>,
+      <span class="syn-key">"pair"</span>: <span class="syn-str">"EURUSD"</span>,
+      <span class="syn-key">"direction"</span>: <span class="syn-str">"LONG"</span>,
+      <span class="syn-key">"entry"</span>: <span class="syn-num">1.08745</span>,
+      <span class="syn-key">"stop_loss"</span>: <span class="syn-num">1.08520</span>,
+      <span class="syn-key">"take_profit"</span>: <span class="syn-num">1.09195</span>,
+      <span class="syn-key">"composite_score"</span>: <span class="syn-num">87</span>,
+      <span class="syn-key">"status"</span>: <span class="syn-str">"active"</span>,
+      <span class="syn-key">"reasoning"</span>: <span class="syn-str">"Bullish engulfing at H4 demand zone..."</span>,
+      <span class="syn-key">"created_at"</span>: <span class="syn-str">"2026-05-07T14:32:00Z"</span>
+    }
+  ],
+  <span class="syn-key">"meta"</span>: {
+    <span class="syn-key">"total"</span>: <span class="syn-num">12</span>,
+    <span class="syn-key">"limit"</span>: <span class="syn-num">20</span>,
+    <span class="syn-key">"offset"</span>: <span class="syn-num">0</span>
+  }
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GET /signals/:id -->
+                    <div id="get-signal-detail" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-get inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">GET</span>
+                            <code class="font-mono text-sm text-white">/api/v1/signals/{id}</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Get signal detail</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Returns full detail for a single signal including multi-layer scoring breakdown, AI reasoning chain, and execution logs.</p>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> https://api.atlas-trade-brain.com/v1/signals/sig_8k2m4n6p \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 200 OK</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"id"</span>: <span class="syn-str">"sig_8k2m4n6p"</span>,
+  <span class="syn-key">"pair"</span>: <span class="syn-str">"EURUSD"</span>,
+  <span class="syn-key">"direction"</span>: <span class="syn-str">"LONG"</span>,
+  <span class="syn-key">"entry"</span>: <span class="syn-num">1.08745</span>,
+  <span class="syn-key">"stop_loss"</span>: <span class="syn-num">1.08520</span>,
+  <span class="syn-key">"take_profit"</span>: <span class="syn-num">1.09195</span>,
+  <span class="syn-key">"risk_reward"</span>: <span class="syn-num">2.0</span>,
+  <span class="syn-key">"lot_size"</span>: <span class="syn-num">0.12</span>,
+  <span class="syn-key">"composite_score"</span>: <span class="syn-num">87</span>,
+  <span class="syn-key">"scoring"</span>: {
+    <span class="syn-key">"technical"</span>: <span class="syn-num">91</span>,
+    <span class="syn-key">"structure"</span>: <span class="syn-num">85</span>,
+    <span class="syn-key">"momentum"</span>: <span class="syn-num">78</span>,
+    <span class="syn-key">"confluence"</span>: <span class="syn-num">92</span>
+  },
+  <span class="syn-key">"reasoning"</span>: <span class="syn-str">"Bullish engulfing at H4 demand zone with RSI divergence. Smart money accumulation detected via volume profile. 3 timeframe confluence confirmed."</span>,
+  <span class="syn-key">"status"</span>: <span class="syn-str">"active"</span>,
+  <span class="syn-key">"executed"</span>: <span class="syn-bool">true</span>,
+  <span class="syn-key">"created_at"</span>: <span class="syn-str">"2026-05-07T14:32:00Z"</span>
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POST /subscribe -->
+                    <div id="post-subscribe" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-post inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">POST</span>
+                            <code class="font-mono text-sm text-white">/api/v1/subscribe</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Subscribe to signal stream</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Register a webhook URL to receive real-time signal events. Supports filtering by pair and minimum score threshold.</p>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> -X POST https://api.atlas-trade-brain.com/v1/subscribe \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span> \
+  -H <span class="syn-str">"Content-Type: application/json"</span> \
+  -d <span class="syn-str">'{
+    "url": "https://your-app.com/webhooks/atlas",
+    "events": ["signal.new", "signal.closed"],
+    "filters": {
+      "min_score": 80,
+      "pairs": ["EURUSD", "GBPUSD", "XAUUSD"]
+    }
+  }'</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 201 Created</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"id"</span>: <span class="syn-str">"sub_3f7g9h1j"</span>,
+  <span class="syn-key">"url"</span>: <span class="syn-str">"https://your-app.com/webhooks/atlas"</span>,
+  <span class="syn-key">"events"</span>: [<span class="syn-str">"signal.new"</span>, <span class="syn-str">"signal.closed"</span>],
+  <span class="syn-key">"status"</span>: <span class="syn-str">"active"</span>,
+  <span class="syn-key">"secret"</span>: <span class="syn-str">"whsec_a1b2c3d4e5..."</span>,
+  <span class="syn-key">"created_at"</span>: <span class="syn-str">"2026-05-07T14:35:00Z"</span>
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GET /performance -->
+                    <div id="get-performance" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-get inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">GET</span>
+                            <code class="font-mono text-sm text-white">/api/v1/performance</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Get performance metrics</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Returns aggregate performance metrics including win rate, profit factor, drawdown, and equity curve data across configurable time periods.</p>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> <span class="syn-str">"https://api.atlas-trade-brain.com/v1/performance?period=30d"</span> \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 200 OK</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"period"</span>: <span class="syn-str">"30d"</span>,
+  <span class="syn-key">"total_signals"</span>: <span class="syn-num">147</span>,
+  <span class="syn-key">"win_rate"</span>: <span class="syn-num">0.743</span>,
+  <span class="syn-key">"profit_factor"</span>: <span class="syn-num">2.31</span>,
+  <span class="syn-key">"avg_rr"</span>: <span class="syn-num">1.87</span>,
+  <span class="syn-key">"max_drawdown_pct"</span>: <span class="syn-num">4.2</span>,
+  <span class="syn-key">"sharpe_ratio"</span>: <span class="syn-num">2.14</span>,
+  <span class="syn-key">"net_pips"</span>: <span class="syn-num">1284</span>,
+  <span class="syn-key">"equity_curve"</span>: [
+    { <span class="syn-key">"date"</span>: <span class="syn-str">"2026-04-07"</span>, <span class="syn-key">"equity"</span>: <span class="syn-num">10000</span> },
+    { <span class="syn-key">"date"</span>: <span class="syn-str">"2026-05-07"</span>, <span class="syn-key">"equity"</span>: <span class="syn-num">11847</span> }
+  ]
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GET /account/status -->
+                    <div id="get-account-status" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-get inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">GET</span>
+                            <code class="font-mono text-sm text-white">/api/v1/account/status</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Account status</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Returns current account state including subscription tier, API usage, MT5 connection health, and active risk parameters.</p>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> https://api.atlas-trade-brain.com/v1/account/status \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 200 OK</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"account_id"</span>: <span class="syn-str">"acc_p7q9r1s3"</span>,
+  <span class="syn-key">"email"</span>: <span class="syn-str">"trader@example.com"</span>,
+  <span class="syn-key">"tier"</span>: <span class="syn-str">"autonomous"</span>,
+  <span class="syn-key">"api_calls_today"</span>: <span class="syn-num">342</span>,
+  <span class="syn-key">"api_limit"</span>: <span class="syn-str">"unlimited"</span>,
+  <span class="syn-key">"mt5_connected"</span>: <span class="syn-bool">true</span>,
+  <span class="syn-key">"mt5_broker"</span>: <span class="syn-str">"ICMarkets"</span>,
+  <span class="syn-key">"risk_params"</span>: {
+    <span class="syn-key">"max_risk_per_trade"</span>: <span class="syn-num">0.02</span>,
+    <span class="syn-key">"max_daily_drawdown"</span>: <span class="syn-num">0.05</span>,
+    <span class="syn-key">"max_open_positions"</span>: <span class="syn-num">3</span>
+  }
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POST /mt5/connect -->
+                    <div id="post-mt5-connect" class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="badge-post inline-flex items-center px-3 py-1 rounded-md text-xs font-bold font-mono tracking-wider">POST</span>
+                            <code class="font-mono text-sm text-white">/api/v1/mt5/connect</code>
+                            <span class="text-sm text-gray-400 ml-auto hidden sm:inline">Connect MT5 account</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-400 mb-5">Initialize a connection between your ATLAS account and a MetaTrader 5 trading account. Broker compatibility is validated before connection is established.</p>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Request</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre><span class="syn-kw">curl</span> -X POST https://api.atlas-trade-brain.com/v1/mt5/connect \
+  -H <span class="syn-str">"Authorization: Bearer $ATLAS_API_KEY"</span> \
+  -H <span class="syn-str">"Content-Type: application/json"</span> \
+  -d <span class="syn-str">'{
+    "broker": "ICMarkets",
+    "login": 51234567,
+    "server": "ICMarketsSC-Demo",
+    "password_encrypted": "enc_..."
+  }'</span></pre>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span>Response &mdash; 200 OK</span>
+                                        <button onclick="copyCode(this)">Copy</button>
+                                    </div>
+<pre>{
+  <span class="syn-key">"connection_id"</span>: <span class="syn-str">"mt5_x4y6z8"</span>,
+  <span class="syn-key">"status"</span>: <span class="syn-str">"connected"</span>,
+  <span class="syn-key">"broker"</span>: <span class="syn-str">"ICMarkets"</span>,
+  <span class="syn-key">"server"</span>: <span class="syn-str">"ICMarketsSC-Demo"</span>,
+  <span class="syn-key">"account_type"</span>: <span class="syn-str">"demo"</span>,
+  <span class="syn-key">"balance"</span>: <span class="syn-num">10000.00</span>,
+  <span class="syn-key">"currency"</span>: <span class="syn-str">"USD"</span>,
+  <span class="syn-key">"leverage"</span>: <span class="syn-str">"1:500"</span>,
+  <span class="syn-key">"latency_ms"</span>: <span class="syn-num">23</span>
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Webhooks -->
+            <section id="webhooks" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">Webhook Events</h2>
+                <p class="text-gray-400 mb-4">Receive real-time notifications when events occur. Register a webhook URL via <code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">POST /subscribe</code> and verify payloads using the HMAC-SHA256 signature in the <code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">X-Atlas-Signature</code> header.</p>
+
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3 mt-8">Event Types</h4>
+                <div class="rounded-xl overflow-hidden mb-10" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+                    <table class="docs-table">
+                        <thead><tr style="background:rgba(255,255,255,0.03);"><th>Event</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code class="font-mono text-xs text-neon-green">signal.new</code></td><td class="text-gray-400">A new trade signal has been generated and scored</td></tr>
+                            <tr><td><code class="font-mono text-xs text-neon-green">signal.closed</code></td><td class="text-gray-400">A signal's trade has been closed (TP, SL, or manual)</td></tr>
+                            <tr><td><code class="font-mono text-xs text-neon-green">signal.updated</code></td><td class="text-gray-400">Signal parameters updated (e.g., trailing SL moved)</td></tr>
+                            <tr><td><code class="font-mono text-xs text-neon-green">risk.alert</code></td><td class="text-gray-400">Risk threshold breached (drawdown limit, exposure cap)</td></tr>
+                            <tr><td><code class="font-mono text-xs text-neon-green">performance.daily</code></td><td class="text-gray-400">Daily performance summary sent at 00:00 UTC</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 id="webhook-payloads" class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Payload Examples</h4>
+                <div class="grid lg:grid-cols-2 gap-4">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>signal.new</span>
+                            <button onclick="copyCode(this)">Copy</button>
+                        </div>
+<pre>{
+  <span class="syn-key">"event"</span>: <span class="syn-str">"signal.new"</span>,
+  <span class="syn-key">"timestamp"</span>: <span class="syn-str">"2026-05-07T14:32:00Z"</span>,
+  <span class="syn-key">"data"</span>: {
+    <span class="syn-key">"id"</span>: <span class="syn-str">"sig_8k2m4n6p"</span>,
+    <span class="syn-key">"pair"</span>: <span class="syn-str">"EURUSD"</span>,
+    <span class="syn-key">"direction"</span>: <span class="syn-str">"LONG"</span>,
+    <span class="syn-key">"entry"</span>: <span class="syn-num">1.08745</span>,
+    <span class="syn-key">"stop_loss"</span>: <span class="syn-num">1.08520</span>,
+    <span class="syn-key">"take_profit"</span>: <span class="syn-num">1.09195</span>,
+    <span class="syn-key">"composite_score"</span>: <span class="syn-num">87</span>,
+    <span class="syn-key">"reasoning"</span>: <span class="syn-str">"Bullish engulfing at H4 demand zone with RSI divergence..."</span>
+  }
+}</pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>risk.alert</span>
+                            <button onclick="copyCode(this)">Copy</button>
+                        </div>
+<pre>{
+  <span class="syn-key">"event"</span>: <span class="syn-str">"risk.alert"</span>,
+  <span class="syn-key">"timestamp"</span>: <span class="syn-str">"2026-05-07T16:45:00Z"</span>,
+  <span class="syn-key">"data"</span>: {
+    <span class="syn-key">"alert_type"</span>: <span class="syn-str">"daily_drawdown"</span>,
+    <span class="syn-key">"severity"</span>: <span class="syn-str">"warning"</span>,
+    <span class="syn-key">"current_drawdown"</span>: <span class="syn-num">0.038</span>,
+    <span class="syn-key">"limit"</span>: <span class="syn-num">0.05</span>,
+    <span class="syn-key">"message"</span>: <span class="syn-str">"Daily drawdown at 3.8%. Trading paused at 5%."</span>,
+    <span class="syn-key">"action_taken"</span>: <span class="syn-str">"reduced_position_sizing"</span>
+  }
+}</pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>signal.closed</span>
+                            <button onclick="copyCode(this)">Copy</button>
+                        </div>
+<pre>{
+  <span class="syn-key">"event"</span>: <span class="syn-str">"signal.closed"</span>,
+  <span class="syn-key">"timestamp"</span>: <span class="syn-str">"2026-05-07T18:12:00Z"</span>,
+  <span class="syn-key">"data"</span>: {
+    <span class="syn-key">"id"</span>: <span class="syn-str">"sig_8k2m4n6p"</span>,
+    <span class="syn-key">"pair"</span>: <span class="syn-str">"EURUSD"</span>,
+    <span class="syn-key">"result"</span>: <span class="syn-str">"win"</span>,
+    <span class="syn-key">"pnl_pips"</span>: <span class="syn-num">45.0</span>,
+    <span class="syn-key">"pnl_usd"</span>: <span class="syn-num">54.00</span>,
+    <span class="syn-key">"close_reason"</span>: <span class="syn-str">"take_profit"</span>,
+    <span class="syn-key">"duration_minutes"</span>: <span class="syn-num">220</span>
+  }
+}</pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>performance.daily</span>
+                            <button onclick="copyCode(this)">Copy</button>
+                        </div>
+<pre>{
+  <span class="syn-key">"event"</span>: <span class="syn-str">"performance.daily"</span>,
+  <span class="syn-key">"timestamp"</span>: <span class="syn-str">"2026-05-08T00:00:00Z"</span>,
+  <span class="syn-key">"data"</span>: {
+    <span class="syn-key">"date"</span>: <span class="syn-str">"2026-05-07"</span>,
+    <span class="syn-key">"signals_generated"</span>: <span class="syn-num">8</span>,
+    <span class="syn-key">"trades_executed"</span>: <span class="syn-num">5</span>,
+    <span class="syn-key">"wins"</span>: <span class="syn-num">4</span>,
+    <span class="syn-key">"losses"</span>: <span class="syn-num">1</span>,
+    <span class="syn-key">"net_pips"</span>: <span class="syn-num">87.3</span>,
+    <span class="syn-key">"net_pnl_usd"</span>: <span class="syn-num">104.76</span>,
+    <span class="syn-key">"max_drawdown"</span>: <span class="syn-num">0.012</span>
+  }
+}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MT5 Integration Guide -->
+            <section id="mt5-setup" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">MT5 Integration Guide</h2>
+                <p class="text-gray-400 mb-10">Connect MetaTrader 5 to ATLAS Trade Brain for fully automated trade execution. Supports any MT5-compatible broker.</p>
+
+                <div class="space-y-8">
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-brand-500 to-brand-700 text-white mt-1">1</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Download and Install MetaTrader 5</h3>
+                            <p class="text-sm text-gray-400 mb-4">Download MT5 from your broker or directly from <span class="text-brand-400">metatrader5.com</span>. Install and log into your trading account. Both demo and live accounts are supported.</p>
+                            <div class="rounded-xl p-6 flex items-center justify-center h-40" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+                                <div class="text-center">
+                                    <svg class="w-10 h-10 text-gray-600 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                    <span class="text-xs text-gray-500">MT5 download and login screen</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-brand-500 to-brand-700 text-white mt-1">2</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Enable Algorithmic Trading</h3>
+                            <p class="text-sm text-gray-400 mb-4">Navigate to <strong class="text-gray-300">Tools &rarr; Options &rarr; Expert Advisors</strong>. Check "Allow algorithmic trading" and "Allow DLL imports". This permits ATLAS to execute trades on your behalf.</p>
+                            <div class="rounded-xl p-6 flex items-center justify-center h-40" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+                                <div class="text-center">
+                                    <svg class="w-10 h-10 text-gray-600 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span class="text-xs text-gray-500">MT5 Expert Advisors settings panel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-brand-500 to-brand-700 text-white mt-1">3</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Get Your API Credentials</h3>
+                            <p class="text-sm text-gray-400 mb-4">From your ATLAS dashboard, navigate to <strong class="text-gray-300">Settings &rarr; MT5 Integration</strong>. Copy your API key and connection token. You will need your MT5 login number and server name.</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>Required Credentials</span>
+                                    <button onclick="copyCode(this)">Copy</button>
+                                </div>
+<pre><span class="syn-cmt"># From ATLAS Dashboard</span>
+ATLAS_API_KEY=<span class="syn-str">"atb_live_k7x9m2p4..."</span>
+
+<span class="syn-cmt"># From your MT5 terminal</span>
+MT5_LOGIN=<span class="syn-num">51234567</span>
+MT5_SERVER=<span class="syn-str">"ICMarketsSC-Demo"</span>
+MT5_PASSWORD=<span class="syn-str">"your_investor_password"</span></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5">
+                        <div class="step-number bg-gradient-to-br from-emerald-500 to-neon-green text-dark-950 mt-1">4</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg font-semibold text-white mb-2">Configure ATLAS Connection</h3>
+                            <p class="text-sm text-gray-400 mb-4">Use the API or Python SDK to establish the connection. ATLAS validates broker compatibility, tests connectivity, and configures optimal execution settings automatically.</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>python</span>
+                                    <button onclick="copyCode(this)">Copy</button>
+                                </div>
+<pre><span class="syn-kw">import</span> atlas
+
+client = atlas.<span class="syn-fn">Client</span>(api_key=<span class="syn-str">"atb_live_k7x9m2p4..."</span>)
+
+<span class="syn-cmt"># Connect MT5 account</span>
+connection = client.mt5.<span class="syn-fn">connect</span>(
+    broker=<span class="syn-str">"ICMarkets"</span>,
+    login=<span class="syn-num">51234567</span>,
+    server=<span class="syn-str">"ICMarketsSC-Demo"</span>,
+    password=<span class="syn-str">"your_investor_password"</span>
+)
+
+<span class="syn-fn">print</span>(f<span class="syn-str">"Status: {connection.status}"</span>)       <span class="syn-cmt"># connected</span>
+<span class="syn-fn">print</span>(f<span class="syn-str">"Latency: {connection.latency_ms}ms"</span>) <span class="syn-cmt"># 23</span>
+<span class="syn-fn">print</span>(f<span class="syn-str">"Balance: ${connection.balance}"</span>)    <span class="syn-cmt"># $10,000.00</span></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl p-5 mt-8" style="background:rgba(0,255,135,0.04);border:1px solid rgba(0,255,135,0.12);">
+                    <div class="flex gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#00ff87" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <div>
+                            <p class="text-sm font-semibold mb-1" style="color:#00ff87">Security Note</p>
+                            <p class="text-sm text-gray-400">Passwords are encrypted client-side before transmission and never stored in plaintext. ATLAS uses your investor (read-only) password where possible. For execution, your trading password is encrypted with AES-256 and stored in an HSM-backed vault.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SDKs & Libraries -->
+            <section id="sdks" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">SDKs &amp; Libraries</h2>
+                <p class="text-gray-400 mb-10">Official client libraries for integrating ATLAS Trade Brain into your application.</p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Python SDK -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(42,161,255,0.1);border:1px solid rgba(42,161,255,0.2);">
+                            <svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.766s3.24.052 3.24-3.134V3.195S18.28 0 11.914 0zM8.708 1.85a1.06 1.06 0 110 2.12 1.06 1.06 0 010-2.12z"/><path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752H11.98v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.45s-3.24-.052-3.24 3.134v5.33S5.72 24 12.086 24zm3.206-1.85a1.06 1.06 0 110-2.12 1.06 1.06 0 010 2.12z"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold mb-1">Python SDK</h3>
+                        <p class="text-sm text-gray-400 mb-4">Full-featured Python client with async support, type hints, and built-in retry logic.</p>
+                        <div class="code-block mb-4">
+<pre style="padding:0.75rem 1rem;font-size:0.75rem;"><span class="syn-kw">pip</span> install atlas-trade-brain</pre>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/atlas-corp-ai/atlas-python" class="text-xs text-brand-400 hover:text-brand-300 transition flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                                GitHub
+                            </a>
+                            <span class="text-xs text-gray-600">v2.1.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Node.js SDK -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(0,255,135,0.08);border:1px solid rgba(0,255,135,0.15);">
+                            <svg class="w-6 h-6" style="color:#00ff87" viewBox="0 0 24 24" fill="currentColor"><path d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 00.272 0l8.795-5.076a.277.277 0 00.134-.238V6.921a.28.28 0 00-.137-.242L12.137 1.6a.272.272 0 00-.27 0L3.077 6.68a.281.281 0 00-.138.243v10.15c0 .099.053.19.137.236l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675A1.857 1.857 0 011.35 17.07V6.921c0-.68.362-1.313.949-1.653L11.09.19a1.929 1.929 0 011.846 0l8.794 5.078c.585.34.949.973.949 1.653v10.15a1.86 1.86 0 01-.949 1.654l-8.794 5.078a1.848 1.848 0 01-.938.197z"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold mb-1">Node.js SDK</h3>
+                        <p class="text-sm text-gray-400 mb-4">TypeScript-first client with streaming support and webhook signature verification.</p>
+                        <div class="code-block mb-4">
+<pre style="padding:0.75rem 1rem;font-size:0.75rem;"><span class="syn-kw">npm</span> install @atlas-corp/trade-brain</pre>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/atlas-corp-ai/atlas-node" class="text-xs text-brand-400 hover:text-brand-300 transition flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                                GitHub
+                            </a>
+                            <span class="text-xs text-gray-600">v1.8.2</span>
+                        </div>
+                    </div>
+
+                    <!-- REST API -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);">
+                            <svg class="w-6 h-6 text-neon-purple" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold mb-1">REST API</h3>
+                        <p class="text-sm text-gray-400 mb-4">Use the REST API directly from any language. Standard HTTP with JSON request and response bodies.</p>
+                        <div class="code-block mb-4">
+<pre style="padding:0.75rem 1rem;font-size:0.75rem;">Base: <span class="syn-str">https://api.atlas-trade-brain.com/v1</span></pre>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/atlas-corp-ai/atlas-api-examples" class="text-xs text-brand-400 hover:text-brand-300 transition flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                                Examples
+                            </a>
+                            <span class="text-xs text-gray-600">OpenAPI 3.0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rate Limits -->
+            <section id="rate-limits" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">Rate Limits</h2>
+                <p class="text-gray-400 mb-8">API rate limits are enforced per API key. Exceeding limits returns <code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">429 Too Many Requests</code>. Rate limit headers are included in every response.</p>
+
+                <div class="rounded-xl overflow-hidden" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+                    <table class="docs-table">
+                        <thead>
+                            <tr style="background:rgba(255,255,255,0.03);">
+                                <th>Tier</th>
+                                <th>Daily Limit</th>
+                                <th>Burst (per minute)</th>
+                                <th>Webhooks</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gray-500"></span><span class="text-white font-medium">Explorer</span></span></td>
+                                <td class="text-gray-400">100 / day</td>
+                                <td class="text-gray-400">10 / min</td>
+                                <td class="text-gray-400">1 endpoint</td>
+                                <td class="text-gray-400">Free</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-500"></span><span class="text-white font-medium">Pro</span></span></td>
+                                <td class="text-gray-400">1,000 / day</td>
+                                <td class="text-gray-400">60 / min</td>
+                                <td class="text-gray-400">5 endpoints</td>
+                                <td class="text-gray-400">$47/mo</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:#00ff87"></span><span class="text-white font-medium">Autonomous</span></span></td>
+                                <td style="color:#00ff87" class="font-medium">Unlimited</td>
+                                <td class="text-gray-400">300 / min</td>
+                                <td class="text-gray-400">Unlimited</td>
+                                <td class="text-gray-400">$197/mo</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-neon-purple"></span><span class="text-white font-medium">Institutional</span></span></td>
+                                <td class="text-neon-purple font-medium">Custom</td>
+                                <td class="text-gray-400">Custom</td>
+                                <td class="text-gray-400">Custom + SSE</td>
+                                <td class="text-gray-400">Contact us</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Rate Limit Headers</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Response Headers</span>
+                            <button onclick="copyCode(this)">Copy</button>
+                        </div>
+<pre>X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 847
+X-RateLimit-Reset: 1746662400
+Retry-After: 60  <span class="syn-cmt"># only present on 429 responses</span></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Codes -->
+            <section id="error-codes" class="mb-24">
+                <h2 class="text-2xl font-bold text-white mb-2">Error Codes</h2>
+                <p class="text-gray-400 mb-8">All errors follow a consistent JSON structure. The <code class="font-mono text-xs text-brand-300 bg-white/5 px-1.5 py-0.5 rounded">error.code</code> field provides a machine-readable identifier for programmatic handling.</p>
+
+                <div class="code-block mb-8">
+                    <div class="code-header">
+                        <span>Error Response Format</span>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre>{
+  <span class="syn-key">"error"</span>: {
+    <span class="syn-key">"code"</span>: <span class="syn-str">"invalid_api_key"</span>,
+    <span class="syn-key">"message"</span>: <span class="syn-str">"The API key provided is invalid or has been revoked."</span>,
+    <span class="syn-key">"status"</span>: <span class="syn-num">401</span>,
+    <span class="syn-key">"request_id"</span>: <span class="syn-str">"req_7k9m2n4p"</span>
+  }
+}</pre>
+                </div>
+
+                <div class="rounded-xl overflow-hidden" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+                    <table class="docs-table">
+                        <thead>
+                            <tr style="background:rgba(255,255,255,0.03);">
+                                <th>Status</th>
+                                <th>Code</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium" style="color:#00ff87">200</span></td>
+                                <td class="text-gray-500 text-xs font-mono">ok</td>
+                                <td class="text-gray-400">Request succeeded</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium" style="color:#00ff87">201</span></td>
+                                <td class="text-gray-500 text-xs font-mono">created</td>
+                                <td class="text-gray-400">Resource created successfully</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-yellow-400">400</span></td>
+                                <td class="text-gray-500 text-xs font-mono">bad_request</td>
+                                <td class="text-gray-400">Malformed request body or missing required parameters</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-yellow-400">401</span></td>
+                                <td class="text-gray-500 text-xs font-mono">invalid_api_key</td>
+                                <td class="text-gray-400">API key is missing, invalid, or revoked</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-yellow-400">403</span></td>
+                                <td class="text-gray-500 text-xs font-mono">insufficient_tier</td>
+                                <td class="text-gray-400">Your subscription tier does not have access to this endpoint</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-yellow-400">404</span></td>
+                                <td class="text-gray-500 text-xs font-mono">not_found</td>
+                                <td class="text-gray-400">The requested resource does not exist</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-orange-400">429</span></td>
+                                <td class="text-gray-500 text-xs font-mono">rate_limit_exceeded</td>
+                                <td class="text-gray-400">Too many requests. Check <code class="text-xs bg-white/5 px-1 rounded">Retry-After</code> header</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-red-400">500</span></td>
+                                <td class="text-gray-500 text-xs font-mono">internal_error</td>
+                                <td class="text-gray-400">Server error. Retry with exponential backoff</td>
+                            </tr>
+                            <tr>
+                                <td><span class="font-mono text-xs font-medium text-red-400">503</span></td>
+                                <td class="text-gray-500 text-xs font-mono">service_unavailable</td>
+                                <td class="text-gray-400">Service temporarily unavailable (maintenance or overload)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 mt-12">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="/" class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-xs">A</div>
+                        <span class="font-bold text-white tracking-tight">ATLAS<span class="text-brand-400"> Trade Brain</span></span>
+                    </a>
+                    <p class="text-sm text-gray-500 leading-relaxed">Institutional-grade AI trading engine. Built by ATLAS CORP.</p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Product</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="/docs.html" class="text-gray-400 hover:text-white transition">Documentation</a></li>
+                        <li><a href="/#pricing" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Developers</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#api-reference" class="text-gray-400 hover:text-white transition">API Reference</a></li>
+                        <li><a href="#sdks" class="text-gray-400 hover:text-white transition">SDKs</a></li>
+                        <li><a href="#webhooks" class="text-gray-400 hover:text-white transition">Webhooks</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4">Legal</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="/terms.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="/risk.html" class="text-gray-400 hover:text-white transition">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-600">&copy; 2026 ATLAS CORP. All rights reserved.</p>
+                <p class="text-xs text-gray-600">Trading involves risk. Past performance does not guarantee future results.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Copy code button
+        function copyCode(btn) {
+            const block = btn.closest('.code-block');
+            const pre = block.querySelector('pre');
+            const text = pre.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Copied';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Sidebar active link tracking
+        const sidebarLinks = document.querySelectorAll('.sidebar-link[data-section]');
+        const sections = [];
+        sidebarLinks.forEach(link => {
+            const id = link.getAttribute('data-section');
+            const el = document.getElementById(id);
+            if (el) sections.push({ id, el, link });
+        });
+
+        function updateActiveLink() {
+            const scrollY = window.scrollY + 120;
+            let current = sections[0];
+            for (const s of sections) {
+                if (s.el.offsetTop <= scrollY) current = s;
+            }
+            sidebarLinks.forEach(l => l.classList.remove('active'));
+            if (current) current.link.classList.add('active');
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+        updateActiveLink();
+
+        // Mobile sidebar
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            backdrop.classList.toggle('open');
+        });
+
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+        });
+
+        // Close mobile sidebar on link click
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

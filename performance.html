@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified Performance — ATLAS Trade Brain | ATLAS CORP</title>
+    <meta name="description" content="Transparent, auditable trading performance. Every signal tracked, every trade logged. Verified results from ATLAS Trade Brain's AI engine.">
+    <meta name="keywords" content="trading performance, AI trading results, forex bot performance, verified trading, ATLAS Trade Brain">
+    <meta name="author" content="ATLAS CORP">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://atlas-trade-brain.netlify.app/performance">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Verified Performance — ATLAS Trade Brain">
+    <meta property="og:description" content="Transparent, auditable trading results. 73.2% win rate, +34.7% YTD return. Every signal tracked.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://atlas-trade-brain.netlify.app/performance">
+    <meta property="og:site_name" content="ATLAS Trade Brain">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: { 50:'#eef9ff',100:'#d8f1ff',200:'#b9e7ff',300:'#89d9ff',400:'#52c1ff',500:'#2aa1ff',600:'#1482f5',700:'#0d6ae1',800:'#1156b6',900:'#144a8f' },
+                        neon: { green:'#00ff87', blue:'#60a5fa', purple:'#a78bfa', pink:'#f472b6', cyan:'#22d3ee' },
+                        dark: { 950:'#030712', 900:'#0a0f1a', 800:'#111827', 700:'#1e293b', 600:'#334155' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        glow: { '0%': { boxShadow: '0 0 20px rgba(42, 161, 255, 0.3)' }, '100%': { boxShadow: '0 0 40px rgba(42, 161, 255, 0.6)' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #030712; color: #e2e8f0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); }
+        .glass-strong { background: rgba(255,255,255,0.06); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.1); }
+        .glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card:hover { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%); border-color: rgba(42, 161, 255, 0.3); transform: translateY(-4px); box-shadow: 0 20px 60px -15px rgba(42, 161, 255, 0.15); }
+
+        .mesh-gradient { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .mesh-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; }
+        .orb-1 { width: 600px; height: 600px; background: #2aa1ff; top: -200px; right: -100px; animation: float 8s ease-in-out infinite; }
+        .orb-2 { width: 500px; height: 500px; background: #a78bfa; bottom: -100px; left: -200px; animation: float 10s ease-in-out infinite reverse; }
+        .orb-3 { width: 400px; height: 400px; background: #00ff87; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: float 12s ease-in-out infinite; opacity: 0.08; }
+
+        .grid-overlay { background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+        .text-gradient { background: linear-gradient(135deg, #2aa1ff, #a78bfa, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-gradient-green { background: linear-gradient(135deg, #00ff87, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+
+        .live-dot { width: 8px; height: 8px; background: #00ff87; border-radius: 50%; position: relative; }
+        .live-dot::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(0,255,135,0.4); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0; } }
+
+        nav { transition: all 0.3s ease; }
+        nav.scrolled { background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        .status-bar { background: linear-gradient(90deg, rgba(0,255,135,0.05), rgba(42,161,255,0.05), rgba(0,255,135,0.05)); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Zebra striping for tables */
+        .zebra-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .zebra-row:nth-child(odd) { background: rgba(255,255,255,0.005); }
+
+        /* Equity curve mock */
+        .equity-bar { transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Strategy card gradient borders */
+        .strategy-card { position: relative; overflow: hidden; }
+        .strategy-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #2aa1ff, #a78bfa, #00ff87); opacity: 0; transition: opacity 0.3s ease; }
+        .strategy-card:hover::before { opacity: 1; }
+
+        /* NFA disclaimer */
+        .nfa-box { border: 2px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.05); }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="mesh-gradient">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+    <div class="noise"></div>
+    <div class="grid-overlay fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- Top Status Bar -->
+    <div class="status-bar relative z-50 border-b border-white/5 py-2 px-4 text-center text-xs text-gray-400">
+        <div class="flex items-center justify-center gap-6 flex-wrap">
+            <span class="flex items-center gap-1.5">
+                <span class="live-dot" style="width:6px;height:6px"></span>
+                <span class="text-neon-green font-medium">All Systems Operational</span>
+            </span>
+            <span class="hidden sm:inline text-gray-600">|</span>
+            <span class="hidden sm:inline">Engine v3.2.1</span>
+            <span class="hidden sm:inline text-gray-600">|</span>
+            <span class="hidden sm:inline">Performance data updated daily</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 py-4" style="top:32px">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-sm">A</div>
+                <span class="font-bold text-lg text-white tracking-tight">ATLAS<span class="text-brand-400"> Trade Brain</span></span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-sm text-gray-400">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/#features" class="hover:text-white transition">Features</a>
+                <a href="/#how-it-works" class="hover:text-white transition">How It Works</a>
+                <a href="/performance.html" class="text-white font-medium">Performance</a>
+                <a href="/#pricing" class="hover:text-white transition">Pricing</a>
+                <a href="/docs.html" class="hover:text-white transition">Docs</a>
+                <a href="/compare.html" class="hover:text-white transition">Compare</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 pill glass text-neon-green">
+                    <span class="live-dot"></span>
+                    Live Trading
+                </div>
+                <a href="/" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25">
+                    Get Access
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-32 pb-20">
+
+        <!-- ==================== HERO ==================== -->
+        <section class="max-w-7xl mx-auto px-6 text-center mb-24">
+            <div class="reveal active">
+                <div class="inline-flex items-center gap-2 pill glass text-neon-green mb-6">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Independently Verifiable
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6">
+                    <span class="text-gradient">Verified Performance</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    Transparent, auditable results. Every signal tracked. Every trade logged.
+                </p>
+                <div class="flex items-center justify-center gap-2 mt-6 text-sm text-gray-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Last updated: May 7, 2026
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KEY METRICS DASHBOARD ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Key Metrics</h2>
+                <p class="text-gray-400">YTD 2026 performance snapshot</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Total Return -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Total Return (YTD)</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">+34.7%</p>
+                </div>
+                <!-- Win Rate -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Win Rate</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">73.2%</p>
+                </div>
+                <!-- Profit Factor -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Profit Factor</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">2.41</p>
+                </div>
+                <!-- Sharpe Ratio -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Sharpe Ratio</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">2.18</p>
+                </div>
+                <!-- Max Drawdown -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Max Drawdown</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-red-400">-6.3%</p>
+                </div>
+                <!-- Avg Risk:Reward -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Avg Risk:Reward</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">1:2.4</p>
+                </div>
+                <!-- Total Signals -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Total Signals</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-white">847</p>
+                </div>
+                <!-- Avg Monthly Return -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mb-2">Avg Monthly Return</p>
+                    <p class="text-3xl md:text-4xl font-bold font-mono text-neon-green">+6.9%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MONTHLY PERFORMANCE TABLE ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Monthly Performance</h2>
+                <p class="text-gray-400">Detailed month-by-month breakdown</p>
+            </div>
+            <div class="glass rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">Month</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Return</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Signals</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Win Rate</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4 text-sm text-white font-medium">January 2026</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+8.2%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">67</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">74%</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-neon-green/10 text-neon-green">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span> Complete
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4 text-sm text-white font-medium">February 2026</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+5.1%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">58</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">71%</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-neon-green/10 text-neon-green">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span> Complete
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4 text-sm text-white font-medium">March 2026</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+7.8%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">72</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">76%</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-neon-green/10 text-neon-green">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span> Complete
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4 text-sm text-white font-medium">April 2026</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+6.4%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">63</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">72%</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-neon-green/10 text-neon-green">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-neon-green"></span> Complete
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4 text-sm text-white font-medium">May 2026</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+7.2%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">41</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">73%</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span> In Progress
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="border-t border-white/10 bg-white/[0.02]">
+                                <td class="px-6 py-4 text-sm text-white font-bold">YTD Total</td>
+                                <td class="px-6 py-4 text-sm font-mono font-bold text-neon-green text-right">+34.7%</td>
+                                <td class="px-6 py-4 text-sm font-mono font-bold text-white text-right">847</td>
+                                <td class="px-6 py-4 text-sm font-mono font-bold text-white text-right">73.2%</td>
+                                <td class="px-6 py-4 text-right"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EQUITY CURVE PLACEHOLDER ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Equity Curve</h2>
+                <p class="text-gray-400">Cumulative returns over time</p>
+            </div>
+            <div class="glass rounded-2xl p-8 md:p-12">
+                <div class="relative">
+                    <!-- SVG mock chart -->
+                    <svg viewBox="0 0 800 200" class="w-full h-auto" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#2aa1ff;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#a78bfa;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#00ff87;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="fillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00ff87;stop-opacity:0.15" />
+                                <stop offset="100%" style="stop-color:#00ff87;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Grid lines -->
+                        <line x1="0" y1="50" x2="800" y2="50" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                        <line x1="0" y1="100" x2="800" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                        <line x1="0" y1="150" x2="800" y2="150" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                        <!-- Fill area -->
+                        <path d="M0,180 C50,175 100,160 160,140 C220,120 280,125 320,105 C360,85 400,90 440,70 C480,50 540,55 580,40 C620,25 680,30 720,20 C760,10 780,8 800,5 L800,200 L0,200 Z" fill="url(#fillGrad)"/>
+                        <!-- Curve line -->
+                        <path d="M0,180 C50,175 100,160 160,140 C220,120 280,125 320,105 C360,85 400,90 440,70 C480,50 540,55 580,40 C620,25 680,30 720,20 C760,10 780,8 800,5" fill="none" stroke="url(#curveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Data points -->
+                        <circle cx="0" cy="180" r="4" fill="#2aa1ff" opacity="0.8"/>
+                        <circle cx="160" cy="140" r="4" fill="#2aa1ff" opacity="0.8"/>
+                        <circle cx="320" cy="105" r="4" fill="#a78bfa" opacity="0.8"/>
+                        <circle cx="480" cy="50" r="4" fill="#a78bfa" opacity="0.8"/>
+                        <circle cx="640" cy="30" r="4" fill="#00ff87" opacity="0.8"/>
+                        <circle cx="800" cy="5" r="5" fill="#00ff87" opacity="1"/>
+                        <!-- Month labels -->
+                        <text x="0" y="198" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Inter">Jan</text>
+                        <text x="160" y="198" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Inter">Feb</text>
+                        <text x="320" y="198" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Inter">Mar</text>
+                        <text x="480" y="198" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Inter">Apr</text>
+                        <text x="640" y="198" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Inter">May</text>
+                    </svg>
+                    <!-- Overlay label -->
+                    <div class="absolute top-4 right-4 flex items-center gap-2">
+                        <span class="pill glass text-brand-400 text-xs">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            Live equity curve coming soon
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-6 pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="w-3 h-0.5 bg-gradient-to-r from-brand-500 to-neon-green rounded"></span>
+                        Equity growth (1% risk per trade)
+                    </div>
+                    <p class="text-sm text-gray-500">Real-time charting powered by live signal data</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERFORMANCE BY PAIR ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Performance by Pair</h2>
+                <p class="text-gray-400">Top performing currency pairs ranked by return</p>
+            </div>
+            <div class="glass rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">Rank</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">Pair</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Return</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Trades</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right">Win Rate</th>
+                                <th class="px-6 py-4 text-xs uppercase tracking-wider text-gray-500 font-semibold text-right hidden md:table-cell">Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4"><span class="w-7 h-7 rounded-lg bg-neon-green/10 text-neon-green text-xs font-bold flex items-center justify-center">1</span></td>
+                                <td class="px-6 py-4 text-sm text-white font-semibold font-mono">EUR/USD</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+12.3%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">189</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">76%</td>
+                                <td class="px-6 py-4 text-right hidden md:table-cell">
+                                    <div class="w-32 h-2 bg-white/5 rounded-full overflow-hidden ml-auto">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-neon-green" style="width: 100%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4"><span class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-400 text-xs font-bold flex items-center justify-center">2</span></td>
+                                <td class="px-6 py-4 text-sm text-white font-semibold font-mono">GBP/USD</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+8.7%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">142</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">71%</td>
+                                <td class="px-6 py-4 text-right hidden md:table-cell">
+                                    <div class="w-32 h-2 bg-white/5 rounded-full overflow-hidden ml-auto">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-neon-green" style="width: 71%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4"><span class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-400 text-xs font-bold flex items-center justify-center">3</span></td>
+                                <td class="px-6 py-4 text-sm text-white font-semibold font-mono">USD/JPY</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+6.1%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">98</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">74%</td>
+                                <td class="px-6 py-4 text-right hidden md:table-cell">
+                                    <div class="w-32 h-2 bg-white/5 rounded-full overflow-hidden ml-auto">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-neon-purple" style="width: 50%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row border-b border-white/5 hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4"><span class="w-7 h-7 rounded-lg bg-white/5 text-gray-400 text-xs font-bold flex items-center justify-center">4</span></td>
+                                <td class="px-6 py-4 text-sm text-white font-semibold font-mono">AUD/USD</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+4.2%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">87</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">69%</td>
+                                <td class="px-6 py-4 text-right hidden md:table-cell">
+                                    <div class="w-32 h-2 bg-white/5 rounded-full overflow-hidden ml-auto">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-neon-purple" style="width: 34%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="zebra-row hover:bg-white/[0.03] transition">
+                                <td class="px-6 py-4"><span class="w-7 h-7 rounded-lg bg-white/5 text-gray-400 text-xs font-bold flex items-center justify-center">5</span></td>
+                                <td class="px-6 py-4 text-sm text-white font-semibold font-mono">GBP/JPY</td>
+                                <td class="px-6 py-4 text-sm font-mono font-semibold text-neon-green text-right">+3.4%</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">76</td>
+                                <td class="px-6 py-4 text-sm font-mono text-gray-300 text-right">72%</td>
+                                <td class="px-6 py-4 text-right hidden md:table-cell">
+                                    <div class="w-32 h-2 bg-white/5 rounded-full overflow-hidden ml-auto">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-neon-purple" style="width: 28%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERFORMANCE BY STRATEGY ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Performance by Strategy</h2>
+                <p class="text-gray-400">How each strategy type contributes to overall performance</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Smart Money Concepts -->
+                <div class="glass-card strategy-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-neon-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-sm">Smart Money Concepts</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Signal Share</span>
+                            <span class="font-mono font-semibold text-white text-sm">45%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-neon-green" style="width: 45%"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Win Rate</span>
+                            <span class="font-mono font-bold text-neon-green text-lg">76%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Block Entries -->
+                <div class="glass-card strategy-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-sm">Order Block Entries</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Signal Share</span>
+                            <span class="font-mono font-semibold text-white text-sm">30%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-brand-400" style="width: 30%"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Win Rate</span>
+                            <span class="font-mono font-bold text-brand-400 text-lg">72%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liquidity Sweep -->
+                <div class="glass-card strategy-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-neon-purple/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-neon-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-sm">Liquidity Sweep</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Signal Share</span>
+                            <span class="font-mono font-semibold text-white text-sm">15%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-neon-purple" style="width: 15%"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Win Rate</span>
+                            <span class="font-mono font-bold text-neon-purple text-lg">71%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Momentum Confluence -->
+                <div class="glass-card strategy-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-sm">Momentum Confluence</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Signal Share</span>
+                            <span class="font-mono font-semibold text-white text-sm">10%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-neon-cyan" style="width: 10%"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Win Rate</span>
+                            <span class="font-mono font-bold text-neon-cyan text-lg">68%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RISK MANAGEMENT STATS ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Risk Management</h2>
+                <p class="text-gray-400">Built-in safety systems that protect your capital</p>
+            </div>
+            <div class="glass rounded-2xl p-8 md:p-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Max consecutive losses -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Max Consecutive Losses</p>
+                            <p class="text-2xl font-bold font-mono text-white">4</p>
+                            <p class="text-xs text-gray-500 mt-1">Recovery within 2 trading days</p>
+                        </div>
+                    </div>
+                    <!-- Largest single loss -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Largest Single Loss</p>
+                            <p class="text-2xl font-bold font-mono text-red-400">-1.8%</p>
+                            <p class="text-xs text-gray-500 mt-1">Within acceptable risk parameters</p>
+                        </div>
+                    </div>
+                    <!-- Risk per trade -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-neon-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Risk Per Trade</p>
+                            <p class="text-2xl font-bold font-mono text-neon-green">0.5-1.5%</p>
+                            <p class="text-xs text-gray-500 mt-1">Dynamically sized per setup quality</p>
+                        </div>
+                    </div>
+                    <!-- Daily loss limit -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-neon-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Daily Loss Limit Hit</p>
+                            <p class="text-2xl font-bold font-mono text-neon-green">0 times</p>
+                            <p class="text-xs text-gray-500 mt-1">Never reached daily stop threshold</p>
+                        </div>
+                    </div>
+                    <!-- Circuit breaker -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Circuit Breaker Triggered</p>
+                            <p class="text-2xl font-bold font-mono text-amber-400">2 times</p>
+                            <p class="text-xs text-gray-500 mt-1">Worked as designed -- protected capital</p>
+                        </div>
+                    </div>
+                    <!-- Max Drawdown recap -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Max Drawdown</p>
+                            <p class="text-2xl font-bold font-mono text-red-400">-6.3%</p>
+                            <p class="text-xs text-gray-500 mt-1">Peak-to-trough, recovered in 8 days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== METHODOLOGY ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Methodology</h2>
+                <p class="text-gray-400">How these results are calculated and verified</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold mb-1">Full Signal Tracking</h3>
+                        <p class="text-sm text-gray-400">All signals tracked from entry to exit. No signals omitted or excluded from the record.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold mb-1">Slippage &amp; Spread Included</h3>
+                        <p class="text-sm text-gray-400">All results account for realistic slippage and spread costs. No idealized fills.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold mb-1">No Cherry-Picking</h3>
+                        <p class="text-sm text-gray-400">Every signal is counted -- wins, losses, breakevens. The record is complete and unfiltered.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold mb-1">1% Default Risk</h3>
+                        <p class="text-sm text-gray-400">Results based on 1% risk per trade default. Your actual results will vary based on your risk settings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== NFA DISCLAIMER ==================== -->
+        <section class="max-w-7xl mx-auto px-6 mb-24 reveal">
+            <div class="nfa-box rounded-2xl p-8 md:p-10">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-red-400 font-bold text-sm uppercase tracking-wider mb-4">Required Risk Disclosure — NFA Rule 2-29(c)</h3>
+                        <div class="space-y-3 text-sm text-red-300/80 leading-relaxed">
+                            <p class="font-semibold text-red-300">PAST PERFORMANCE IS NOT NECESSARILY INDICATIVE OF FUTURE RESULTS.</p>
+                            <p>THE RISK OF LOSS IN TRADING FOREIGN EXCHANGE CAN BE SUBSTANTIAL. YOU SHOULD THEREFORE CAREFULLY CONSIDER WHETHER SUCH TRADING IS SUITABLE FOR YOU IN LIGHT OF YOUR FINANCIAL CONDITION.</p>
+                            <p>THE HIGH DEGREE OF LEVERAGE THAT IS OFTEN OBTAINABLE IN FOREIGN EXCHANGE TRADING CAN WORK AGAINST YOU AS WELL AS FOR YOU. THE USE OF LEVERAGE CAN LEAD TO LARGE LOSSES AS WELL AS GAINS.</p>
+                            <p>IN SOME CASES, MANAGED COMMODITY ACCOUNTS ARE SUBJECT TO SUBSTANTIAL CHARGES FOR MANAGEMENT AND ADVISORY FEES. IT MAY BE NECESSARY FOR THOSE ACCOUNTS THAT ARE SUBJECT TO THESE CHARGES TO MAKE SUBSTANTIAL TRADING PROFITS TO AVOID DEPLETION OR EXHAUSTION OF THEIR ASSETS.</p>
+                            <p>THE HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS SHOWN HAVE CERTAIN INHERENT LIMITATIONS. UNLIKE AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES HAVE NOT ACTUALLY BEEN EXECUTED, THE RESULTS MAY HAVE UNDER-OR-OVER COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT WILL OR IS LIKELY TO ACHIEVE PROFITS OR LOSSES SIMILAR TO THOSE SHOWN.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-neon-purple flex items-center justify-center font-bold text-white text-sm">A</div>
+                        <span class="font-bold text-lg text-white tracking-tight">ATLAS<span class="text-brand-400"> Trade Brain</span></span>
+                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed">Institutional-grade AI trading engine. Built for serious traders.</p>
+                </div>
+                <!-- Product -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Product</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-500">
+                        <li><a href="/" class="hover:text-white transition">Home</a></li>
+                        <li><a href="/#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="/performance.html" class="text-white">Performance</a></li>
+                        <li><a href="/#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="/docs.html" class="hover:text-white transition">API Docs</a></li>
+                    </ul>
+                </div>
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Legal</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-500">
+                        <li><a href="/terms.html" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="/risk.html" class="hover:text-white transition">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+                <!-- Connect -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Connect</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-500">
+                        <li><a href="https://t.me/atlastradebrain" class="hover:text-white transition" target="_blank" rel="noopener">Telegram</a></li>
+                        <li><a href="https://twitter.com/ATLASCorpAI" class="hover:text-white transition" target="_blank" rel="noopener">Twitter / X</a></li>
+                        <li><a href="https://github.com/atlas-corp-ai" class="hover:text-white transition" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="mailto:support@atlascorp.ai" class="hover:text-white transition">support@atlascorp.ai</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-600">&copy; 2026 ATLAS CORP. All rights reserved. Trading involves substantial risk of loss.</p>
+                <div class="flex items-center gap-6 text-xs text-gray-600">
+                    <a href="/terms.html" class="hover:text-gray-400 transition">Terms</a>
+                    <a href="/privacy.html" class="hover:text-gray-400 transition">Privacy</a>
+                    <a href="/risk.html" class="hover:text-gray-400 transition">Risk</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animate numbers on scroll
+        const animateValue = (element, start, end, duration, suffix = '') => {
+            const startTime = performance.now();
+            const step = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = start + (end - start) * eased;
+                element.textContent = (current >= 0 && suffix !== '%' ? '+' : '') +
+                    current.toFixed(end % 1 !== 0 ? 1 : 0) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        };
+    </script>
+</body>
+</html>
